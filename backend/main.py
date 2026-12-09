@@ -25,21 +25,21 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
+app.include_router(UserRouter)
+app.include_router(ProductRouter)
+app.include_router(OrderRouter)
+
+app.add_middleware(TimeMiddleware)
+app.add_middleware(LogMiddleware)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        "https://ekart-ekart-frontend.vercel.app",
         "http://127.0.0.1:5500",
-        "http://localhost:5500",
-        "https://ekart-ekart-frontend.vercel.app"
+        "http://localhost:5500"
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-app.add_middleware(TimeMiddleware)
-app.add_middleware(LogMiddleware)
-
-app.include_router(UserRouter)
-app.include_router(ProductRouter)
-app.include_router(OrderRouter)
