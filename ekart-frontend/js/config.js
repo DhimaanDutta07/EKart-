@@ -1,7 +1,7 @@
 // ---- EKart frontend configuration -------------------------------------
 // Change these if your backend runs elsewhere or expects different payloads.
 window.CONFIG = {
-  API_BASE: "http://localhost:8000",
+  API_BASE: "https://e-kart-back-three.vercel.app",
 
   // Login: send JSON {email,password}. Set true if your route expects form data
   // (OAuth2PasswordRequestForm: username + password).
