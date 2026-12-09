@@ -1,11 +1,10 @@
-
 fastapi
-uvicorn[standard]
+uvicorn
 sqlalchemy
 psycopg[binary]
 alembic
 pydantic
-python-jose[cryptography]
-passlib[bcrypt]
+pwdlib[argon2]
+PyJWT
 python-multipart
 python-dotenv
