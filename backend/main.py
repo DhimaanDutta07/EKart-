@@ -19,21 +19,11 @@ from src.middlewares.LogMiddleware import LogMiddleware
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     print("APPLICATION STARTING")
-
-    try:
-        with engine.connect() as connection:
-            print("DATABASE CONNECTED")
-
-        yield
-
-    finally:
-        print("APPLICATION STOPPING")
-        engine.dispose()
-        print("DATABASE DISCONNECTED")
+    yield
+    print("APPLICATION STOPPING")
 
 
 app = FastAPI(lifespan=lifespan)
-
 
 app.add_middleware(
     CORSMiddleware,
@@ -49,7 +39,6 @@ app.add_middleware(
 
 app.add_middleware(TimeMiddleware)
 app.add_middleware(LogMiddleware)
-
 
 app.include_router(UserRouter)
 app.include_router(ProductRouter)
